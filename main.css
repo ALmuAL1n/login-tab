@@ -1,0 +1,241 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family:  monospace;
+    font-size: 16px;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url(anime-girl.jpg) no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+header{
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    padding: 20px 100px;
+    width: 100%;
+    /* background-color: red; */
+    z-index: 99;
+}
+header .nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+}
+header .nav span{
+    font-size: 2em;
+    font-weight: 600;
+}
+header .nav .nav-info a{
+    position: relative;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2em;
+    margin-right: 40px;
+    font-weight: 520;
+}
+header .nav .nav-info a:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    bottom: -6px;
+    left:0; 
+    border-radius: 5px;
+    background-color: #fff;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+header .nav .nav-info a:hover::after{
+    transform-origin: left;
+    transform: scaleX(1);
+}
+.nav .btn-pop{
+    width: 140px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #fff;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #fff;
+    font-weight: 520;
+    transition: .75s;
+
+}
+.nav .btn-pop:hover{
+    background: #fff;
+    color: #162938;
+}
+
+main .warmap{
+    position: relative;
+    width: 400px;
+    height: 440px;
+    background: transparent;
+    border: 2px solid rgba(250, 250, 250, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+    transition: all .2s ease ;
+    transform: scale(0);
+}
+main .warmap.active-pop{
+    transform: scale(1);
+}
+main .warmap.active{
+    height: 520px;
+}
+.warmap .closeICON{
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #162938;
+    border-bottom-left-radius: 20px;
+    font-size: 3em;
+    width: 45px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+main .warmap .form-box{
+    width: 100%;
+    padding: 40px;
+}
+main .warmap .form-box.log{
+    /* display: none; */
+    transition: transform .18s ease;
+    transform: translateX(0);
+}
+main .warmap.active .form-box.log{
+    transition: none;
+    transform: translateX(-400px);
+}
+main .warmap .form-box.reg{
+    position: absolute;
+    transform: translateX(400px);
+    transition: none;
+}
+main .warmap.active .form-box.reg{
+    transform: translateX(0);
+    transition: transform .18s ease;
+}
+
+.form-box h2{
+    font-size: 2em;
+    font-weight: 500;
+    color: #162938;
+    text-align: center;
+}
+.form-box .input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #162938;
+    margin: 30px 0px;
+}
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: .8em;
+    font-weight: 500;
+    pointer-events: none;
+    color: #162938;
+    transition: all .5s ease-in-out;
+}
+.input-box input:focus ~ label ,
+.input-box input:valid ~ label{
+    top: -5px;
+}
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #162938;
+    padding: 0 35px 0 5px;
+}
+.input-box .icon{
+    position: absolute;
+    right: 0;
+    font-size: 1.4em;
+    color: #162938;
+    line-height: 57px;
+}
+.warmap .remember-forgot{
+    font-size: .9em;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-around;
+    align-self:center ;
+    margin: -15px 0px 15px;
+}
+.warmap .remember-forgot label input{
+    accent-color: #162938;
+    cursor: pointer;
+}
+.warmap .remember-forgot label{
+    color: #162938;
+    font-weight: 500;
+    font-size:1.1em;
+}
+.warmap .remember-forgot a{
+    text-decoration: none;
+    color: #162938;
+    font-weight: 600;
+}
+.warmap .remember-forgot a:hover{
+    text-decoration: underline;
+}
+.warmap .btn{
+    width: 100%;
+    height: 40px;
+    margin: 0px 0px 20px 0px;
+    background: #162938;
+    color: #fff;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.warmap .login-regester{
+    font-size: .9em;
+    color: #162938;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 10px;
+}
+.warmap .login-regester p a{
+    text-decoration: none;
+    color: #162938;
+    font-weight: 600;
+    padding-left: 8px;
+}
+.warmap .login-regester p a:hover{
+text-decoration: underline;
+}
